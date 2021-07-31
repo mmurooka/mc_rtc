@@ -28,10 +28,34 @@ MCPostureController::MCPostureController(std::shared_ptr<mc_rbdyn::RobotModule> 
 
   postureTask->stiffness(1.0);
   mc_rtc::log::success("MCPostureController init done");
+
+  logger().addLogEntry("Label1", [this]() -> std::string {
+      switch((idx_ / 100) % 3)
+      {
+        case 0:
+          return "Label1_0";
+        case 1:
+          return "Label1_1";
+        case 2:
+          return "Label1_2";
+      }
+    });
+  logger().addLogEntry("Label2", [this]() -> std::string {
+      switch((idx_ / 100) % 3)
+      {
+        case 0:
+          return "";
+        case 1:
+          return "Label2_1";
+        case 2:
+          return "Label2_2";
+      }
+    });
 }
 
 bool MCPostureController::run()
 {
+  idx_++;
   return mc_control::MCController::run();
 }
 

@@ -17,6 +17,9 @@ public:
   MCPostureController(std::shared_ptr<mc_rbdyn::RobotModule> robot, double dt);
 
   bool run() override;
+
+protected:
+  int idx_ = 0;
 };
 
 } // namespace mc_control
