@@ -96,6 +96,7 @@ void StabilizerTask::reset()
   dcmVelError_ = Eigen::Vector3d::Zero();
   dfzForceError_ = 0.;
   dfzHeightError_ = 0.;
+  desiredCoMAccel_ = Eigen::Vector3d::Zero();
   desiredWrench_ = sva::ForceVecd::Zero();
   distribWrench_ = sva::ForceVecd::Zero();
   vdcHeightError_ = 0.;
@@ -854,11 +855,11 @@ sva::ForceVecd StabilizerTask::computeDesiredWrench()
   dcmAverageError_ = dcmIntegrator_.eval();
   dcmVelError_ = dcmDerivator_.eval();
 
-  Eigen::Vector3d desiredCoMAccel = comddTarget_;
-  desiredCoMAccel += omega_ * (c_.dcmPropGain * dcmError_ + c_.comdErrorGain * comdError);
-  desiredCoMAccel += omega_ * c_.dcmIntegralGain * dcmAverageError_;
-  desiredCoMAccel += omega_ * c_.dcmDerivGain * dcmVelError_;
-  desiredCoMAccel -= omega_ * omega_ * c_.zmpdGain * zmpdTarget_;
+  desiredCoMAccel_ = comddTarget_;
+  desiredCoMAccel_ += omega_ * (c_.dcmPropGain * dcmError_ + c_.comdErrorGain * comdError);
+  desiredCoMAccel_ += omega_ * c_.dcmIntegralGain * dcmAverageError_;
+  desiredCoMAccel_ += omega_ * c_.dcmDerivGain * dcmVelError_;
+  desiredCoMAccel_ -= omega_ * omega_ * c_.zmpdGain * zmpdTarget_;
 
   // Calculate CoM offset from measured wrench
   for(auto & extWrench : extWrenches_)
@@ -895,15 +896,15 @@ sva::ForceVecd StabilizerTask::computeDesiredWrench()
   comOffsetDerivator_.update(comOffsetErr_);
   if(c_.extWrench.modifyZMPErr)
   {
-    desiredCoMAccel -= omega_ * omega_ * comOffsetErrZMP_;
+    desiredCoMAccel_ -= omega_ * omega_ * comOffsetErrZMP_;
   }
   if(c_.extWrench.modifyZMPErrD)
   {
-    desiredCoMAccel -= (omega_ * omega_ / c_.zmpdGain) * comOffsetDerivator_.eval();
+    desiredCoMAccel_ -= (omega_ * omega_ / c_.zmpdGain) * comOffsetDerivator_.eval();
   }
 
   // Calculate the desired force and moment
-  Eigen::Vector3d desiredForce = mass_ * (desiredCoMAccel + constants::gravity);
+  Eigen::Vector3d desiredForce = mass_ * (desiredCoMAccel_ + constants::gravity);
   Eigen::Vector3d desiredMoment = Eigen::Vector3d::Zero();
 
   // Subtract the external wrenches from the desired force and moment
@@ -922,7 +923,7 @@ sva::ForceVecd StabilizerTask::computeDesiredWrench()
   }
 
   // Previous implementation (up to v1.3):
-  // return {pendulum_.com().cross(desiredForce), desiredForce};
+  // return {comTarget_.cross(desiredForce) + desiredMoment, desiredForce};
   // See https://github.com/stephane-caron/lipm_walking_controller/issues/28
   return {measuredCoM_.cross(desiredForce) + desiredMoment, desiredForce};
 }
