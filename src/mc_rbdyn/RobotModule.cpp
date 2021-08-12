@@ -307,10 +307,23 @@ RobotModule::bounds_t urdf_limits_to_bounds(const rbd::parsers::Limits & limits)
     }
     return ret;
   };
-  ret.push_back(convert(limits.velocity));
-  ret.push_back(limits.velocity);
-  ret.push_back(convert(limits.torque));
-  ret.push_back(limits.torque);
+
+  auto times = [](const std::map<std::string, std::vector<double>> & l) {
+    auto ret = l;
+    for(auto & el : ret)
+    {
+      for(auto & e : el.second)
+      {
+        e = 0.9 * e;
+      }
+    }
+    return ret;
+  };
+
+  ret.push_back(times(convert(limits.velocity)));
+  ret.push_back(times(limits.velocity));
+  ret.push_back(times(convert(limits.torque)));
+  ret.push_back(times(limits.torque));
   return ret;
 }
 
