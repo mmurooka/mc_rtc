@@ -139,13 +139,16 @@ states:
     base: Parallel
     states: [ExternalForces::Reaching, ExternalForces::UpdateForces]
 
+  DebugNameConfigured:
+    base: ExternalForces::DebugName
 
 transitions:
+  - [DebugNameConfigured, OK, ExternalForces::Standing, Auto]
   - [ExternalForces::Standing, OK, ExternalForces::Reaching, Auto]
   - [ExternalForces::Reaching, OK, ExternalForces::Leaning, Auto]
 
 # Initial state
-init: ExternalForces::Standing
+init: DebugNameConfigured
 
 # Observers pipeline
 ObserverPipelines:

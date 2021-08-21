@@ -24,3 +24,4 @@ endmacro()
 
 
 add_fsm_state_simple(UpdateForces)
+add_fsm_state_simple(DebugName)
