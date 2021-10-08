@@ -112,11 +112,11 @@ void QPSolver::addTask(mc_tasks::MetaTask * task)
     task->addToSolver(*this);
     if(logger_)
     {
-      task->addToLogger(*logger_);
+      // task->addToLogger(*logger_);
     }
     if(gui_)
     {
-      addTaskToGUI(task);
+      // addTaskToGUI(task);
     }
     mc_rtc::log::info("Added task {}", task->name());
   }
@@ -138,11 +138,11 @@ void QPSolver::removeTask(mc_tasks::MetaTask * task)
     task->removeFromSolver(*this);
     if(logger_)
     {
-      task->removeFromLogger(*logger_);
+      // task->removeFromLogger(*logger_);
     }
     if(gui_)
     {
-      task->removeFromGUI(*gui_);
+      // task->removeFromGUI(*gui_);
     }
     mc_rtc::log::info("Removed task {}", task->name());
     metaTasks_.erase(it);
