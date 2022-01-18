@@ -756,6 +756,7 @@ clone_git_dependency()
   then
     # Doing git clone -b tag uri dep directly results in detached HEAD state
     # Hence doing it in two steps instead
+    sleep 10s
     if ! git_clone "$git_dep_uri" "$git_dep"; then
       echo_log "[ERROR] Failed to clone ${git_dep_uri}"
       exit_failure
