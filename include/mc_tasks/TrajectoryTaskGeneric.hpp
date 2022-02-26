@@ -61,6 +61,7 @@ void TrajectoryTaskGeneric<T>::removeFromSolver(mc_solver::QPSolver & solver)
 template<typename T>
 void TrajectoryTaskGeneric<T>::addToSolver(mc_solver::QPSolver & solver)
 {
+  mc_rtc::log::success("TrajectoryTaskGeneric::addToSolver is called.");
   if(!inSolver_)
   {
     solver.addTask(trajectoryT_.get());

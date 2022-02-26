@@ -186,6 +186,7 @@ void ImpedanceTask::load(mc_solver::QPSolver & solver, const mc_rtc::Configurati
 
 void ImpedanceTask::addToSolver(mc_solver::QPSolver & solver)
 {
+  mc_rtc::log::success("ImpedanceTask::addToSolver is called.");
   lowPass_.dt(solver.dt());
   SurfaceTransformTask::addToSolver(solver);
 }
