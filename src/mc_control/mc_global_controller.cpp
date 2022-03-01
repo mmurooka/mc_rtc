@@ -1142,6 +1142,36 @@ void MCGlobalController::setup_log()
       });
   controller->logger().addLogEntry(
       "tauIn", [controller]() -> const std::vector<double> & { return controller->robot().jointTorques(); });
+  std::vector<double> pgain(controller->robot().refJointOrder().size(), 0);
+  controller->logger().addLogEntry("pgain", [controller, pgain]() mutable -> const std::vector<double> & {
+    for(size_t i = 0; i < pgain.size(); ++i)
+    {
+      if(controller->robot().pgain().count(controller->robot().refJointOrder()[i]))
+      {
+        pgain[i] = controller->robot().pgain()[controller->robot().refJointOrder()[i]];
+      }
+      else
+      {
+        pgain[i] = -1;
+      }
+    }
+    return pgain;
+  });
+  std::vector<double> dgain(controller->robot().refJointOrder().size(), 0);
+  controller->logger().addLogEntry("dgain", [controller, dgain]() mutable -> const std::vector<double> & {
+    for(size_t i = 0; i < dgain.size(); ++i)
+    {
+      if(controller->robot().dgain().count(controller->robot().refJointOrder()[i]))
+      {
+        dgain[i] = controller->robot().dgain()[controller->robot().refJointOrder()[i]];
+      }
+      else
+      {
+        dgain[i] = -1;
+      }
+    }
+    return dgain;
+  });
   for(const auto & fs : controller->robot().forceSensors())
   {
     const auto & fs_name = fs.name();

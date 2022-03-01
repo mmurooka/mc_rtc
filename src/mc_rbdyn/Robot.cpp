@@ -659,6 +659,14 @@ const std::vector<sva::MotionVecd> & Robot::bodyAccB() const
 {
   return mbc().bodyAccB;
 }
+const std::map<std::string, double> & Robot::pgain() const
+{
+  return pgain_;
+}
+const std::map<std::string, double> & Robot::dgain() const
+{
+  return dgain_;
+}
 std::vector<std::vector<double>> & Robot::q()
 {
   return mbc().q;
@@ -690,6 +698,14 @@ std::vector<sva::MotionVecd> & Robot::bodyVelB()
 std::vector<sva::MotionVecd> & Robot::bodyAccB()
 {
   return mbc().bodyAccB;
+}
+std::map<std::string, double> & Robot::pgain()
+{
+  return pgain_;
+}
+std::map<std::string, double> & Robot::dgain()
+{
+  return dgain_;
 }
 
 const sva::PTransformd & Robot::bodyPosW(const std::string & name) const

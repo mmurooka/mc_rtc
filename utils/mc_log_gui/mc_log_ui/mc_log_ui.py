@@ -764,7 +764,7 @@ class MCLogUI(QtWidgets.QMainWindow):
     self.polyColorsFile = os.path.expanduser("~") + "/.config/mc_log_ui/poly_colors.json"
     self.polyColorsScheme = ColorsSchemeConfiguration(self.polyColorsFile, 'Pastel1')
 
-    self.jointKeyPrefixes = ["q", "alpha", "tau", "error"]
+    self.jointKeyPrefixes = ["q", "alpha", "tau", "error", "pgain", "dgain"]
 
     self.activeRobotAction = None
     self.rm = None

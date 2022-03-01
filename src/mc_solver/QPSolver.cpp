@@ -529,6 +529,8 @@ void QPSolver::__fillResult()
       alphaVec[j.name()] = robot.mbc().alpha[jIndex];
     }
     qpRes.robots_state[i].alphaDVec = solver.alphaDVec(static_cast<int>(i));
+    qpRes.robots_state[i].pgain = robot.pgain();
+    qpRes.robots_state[i].dgain = robot.dgain();
 
     qpRes.zmps[i].x = robot.zmpTarget().x();
     qpRes.zmps[i].y = robot.zmpTarget().y();

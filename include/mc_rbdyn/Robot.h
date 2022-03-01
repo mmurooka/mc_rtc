@@ -172,6 +172,10 @@ public:
   const std::vector<sva::MotionVecd> & bodyVelB() const;
   /** Equivalent to robot.mbc().bodyAccB (const) */
   const std::vector<sva::MotionVecd> & bodyAccB() const;
+  /** Get joint P gain (const) */
+  const std::map<std::string, double> & pgain() const;
+  /** Get joint D gain (const) */
+  const std::map<std::string, double> & dgain() const;
   /** Equivalent to robot.mbc().q */
   std::vector<std::vector<double>> & q();
   /** Equivalent to robot.mbc().alpha */
@@ -188,6 +192,10 @@ public:
   std::vector<sva::MotionVecd> & bodyVelB();
   /** Equivalent to robot.mbc().bodyAccB */
   std::vector<sva::MotionVecd> & bodyAccB();
+  /** Get joint P gain */
+  std::map<std::string, double> & pgain();
+  /** Get joint D gain */
+  std::map<std::string, double> & dgain();
 
   /** Access the position of body \p name in world coordinates
    *
@@ -900,6 +908,8 @@ private:
   std::vector<std::vector<double>> tu_;
   std::vector<std::vector<double>> tdl_;
   std::vector<std::vector<double>> tdu_;
+  std::map<std::string, double> pgain_;
+  std::map<std::string, double> dgain_;
   std::map<std::string, convex_pair_t> convexes_;
   std::map<std::string, sva::PTransformd> collisionTransforms_;
   std::map<std::string, mc_rbdyn::SurfacePtr> surfaces_;
