@@ -1152,7 +1152,7 @@ void MCGlobalController::setup_log()
       }
       else
       {
-        pgain[i] = -1;
+        pgain[i] = std::numeric_limits<double>::quiet_NaN();
       }
     }
     return pgain;
@@ -1167,7 +1167,7 @@ void MCGlobalController::setup_log()
       }
       else
       {
-        dgain[i] = -1;
+        dgain[i] = std::numeric_limits<double>::quiet_NaN();
       }
     }
     return dgain;

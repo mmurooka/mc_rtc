@@ -348,6 +348,8 @@ class PlotYAxis(object):
         check = np.nonzero(np.isfinite(value[0] + value[1] + value[2]))
       else:
         check = np.nonzero(np.isfinite(value[0] + value[1]))
+      if len(check[0]) == 0:
+        return 0, 0
       first = check[0][0]
       last = check[0][-1]
       if i0 is None:
