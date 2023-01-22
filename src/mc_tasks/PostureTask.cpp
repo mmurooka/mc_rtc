@@ -393,6 +393,14 @@ void PostureTask::target(const std::map<std::string, std::vector<double>> & join
 
 void PostureTask::addToLogger(mc_rtc::Logger & logger)
 {
+  logger.addLogEntry(name_ + "_posture", this, [this]() {
+    std::vector<double> flattenedPosture;
+    for(auto const & p : posture_)
+    {
+      flattenedPosture.insert(flattenedPosture.end(), p.begin(), p.end());
+    }
+    return flattenedPosture;
+  });
   logger.addLogEntry(name_ + "_eval", this, [this]() { return eval(); });
   logger.addLogEntry(name_ + "_speed", this, [this]() -> const Eigen::VectorXd & { return speed_; });
   logger.addLogEntry(name_ + "_refVel", this, [this]() -> const Eigen::VectorXd & { return refVel(); });
