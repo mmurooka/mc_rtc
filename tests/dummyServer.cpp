@@ -604,8 +604,8 @@ TestServer::TestServer() : xythetaz_(4)
   mc_rtc::gui::PolyhedronConfig pconfig;
   pconfig.triangle_color = mc_rtc::gui::Color(1, 0, 0, 1.0);
   pconfig.use_triangle_color = false;
-  pconfig.show_triangle = true;
-  pconfig.show_vertices = true;
+  pconfig.show_triangle = false;
+  pconfig.show_vertices = false;
   pconfig.show_edges = true;
   pconfig.fixed_edge_color = true;
   pconfig.edge_config.color = mc_rtc::gui::Color::LightGray;
