@@ -153,6 +153,11 @@ MCController::MCController(const std::vector<std::shared_ptr<mc_rbdyn::RobotModu
     if(params.load_robot_config_)
     {
       const auto & r_name = params.load_robot_config_with_module_name_ ? robot.module().name : robot.name();
+      auto rconfig = robot_config(r_name);
+      if(rconfig.empty())
+      {
+        return;
+      }
       auto load_into = load_robot_config_into;
       if(!params.overwrite_config_)
       {
@@ -165,7 +170,7 @@ MCController::MCController(const std::vector<std::shared_ptr<mc_rbdyn::RobotModu
           load_into = load_into.add(r_name);
         }
       }
-      load_into.load(robot_config(r_name));
+      load_into.load(rconfig);
     }
   };
   for(const auto & r : robots())
