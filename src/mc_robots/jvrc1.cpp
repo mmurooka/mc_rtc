@@ -92,6 +92,12 @@ JVRC1RobotModule::JVRC1RobotModule(bool fixed, bool filter_mimics)
                                    0.13,  0.,    0., 0.,   0.,    -0.052, -0.17, 0.,   -0.52, 0.,   0.,    0.,    0.,
                                    0.,    0.,    0., 0.,   0.,    -0.052, 0.17,  0.,   -0.52, 0.,   0.,    0.,    0.,
                                    0.,    0.,    0., 0.,   0.,    0.,     0.,    0.,   0.,    0.,   0.};
+  // For sitting motion
+  // std::vector<double> default_q = {-1.55, 0.0,  0.0,  0.87, 0.0,   0.0, -1.55, 0.0, 0.0, 0.87, 0.0, 0.0, 0.0, 0.0,
+  // 0.0,
+  //                                  0.0,   0.0,  0.0,  -0.7, -0.15, 0.0, -1.2,  0.0, 0.0, 0.0,  0.0, 0.0, 0.0, 0.0,
+  //                                  0.0, 0.0,   -0.7, 0.15, 0.0,  -1.2,  0.0, 0.0,   0.0, 0.0, 0.0,  0.0, 0.0, 0.0,
+  //                                  0.0};
   const auto & rjo = ref_joint_order();
   for(size_t i = 0; i < rjo.size(); ++i) { _stance[rjo[i]] = {default_q[i]}; }
   _default_attitude = {{1., 0., 0., 0., 0., 0., 0.8275}};
@@ -99,6 +105,11 @@ JVRC1RobotModule::JVRC1RobotModule(bool fixed, bool filter_mimics)
   _forceSensors.push_back(mc_rbdyn::ForceSensor("LeftFootForceSensor", "L_ANKLE_P_S", sva::PTransformd::Identity()));
   _forceSensors.push_back(mc_rbdyn::ForceSensor("RightHandForceSensor", "R_WRIST_Y_S", sva::PTransformd::Identity()));
   _forceSensors.push_back(mc_rbdyn::ForceSensor("LeftHandForceSensor", "L_WRIST_Y_S", sva::PTransformd::Identity()));
+  _forceSensors.push_back(mc_rbdyn::ForceSensor("RightElbowForceSensor", "R_ELBOW_P_S", sva::PTransformd::Identity()));
+  _forceSensors.push_back(mc_rbdyn::ForceSensor("LeftKneeForceSensor", "L_KNEE_S", sva::PTransformd::Identity()));
+  _forceSensors.push_back(mc_rbdyn::ForceSensor("BackForceSensor", "WAIST_R_S", sva::PTransformd::Identity()));
+  _forceSensors.push_back(mc_rbdyn::ForceSensor("LeftThighForceSensor", "L_HIP_Y_S", sva::PTransformd::Identity()));
+  _forceSensors.push_back(mc_rbdyn::ForceSensor("RightThighForceSensor", "R_HIP_Y_S", sva::PTransformd::Identity()));
 
   _bodySensors.emplace_back("Accelerometer", "PELVIS_S", sva::PTransformd(Eigen::Vector3d(-0.0325, 0, 0.1095)));
   _bodySensors.emplace_back("FloatingBase", "PELVIS_S", sva::PTransformd::Identity());
